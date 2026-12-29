@@ -1,6 +1,7 @@
 // This folder as GitHub Pages serves it. The projects live in their own
 // repositories, so their addresses are taken from the real site.
 import { createServer } from 'node:http'
+import { get } from 'node:https'
 import { readFile } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,9 +14,14 @@ createServer(async (req, res) => {
   const { pathname, search } = new URL(req.url, 'http://localhost')
   try {
     if (projects.test(pathname)) {
-      const answer = await fetch(`https://sp1ker2.github.io/${pathname.slice(1)}${search}`, { signal: AbortSignal.timeout(20_000) })
-      res.writeHead(answer.status, { 'Content-Type': answer.headers.get('content-type') ?? 'application/octet-stream' })
-      return res.end(Buffer.from(await answer.arrayBuffer()))
+      // Only the path comes from the request, the host is always the same.
+      const ask = get({ host: 'sp1ker2.github.io', path: pathname + search, timeout: 20_000 }, (answer) => {
+        res.writeHead(answer.statusCode, { 'Content-Type': answer.headers['content-type'] ?? 'application/octet-stream' })
+        answer.on('error', () => res.destroy()).pipe(res)
+      })
+      ask.on('timeout', () => ask.destroy(new Error('too slow')))
+      ask.on('error', () => (res.headersSent ? res.destroy() : res.writeHead(502).end()))
+      return
     }
     const file = normalize(pathname === '/' ? '/index.html' : pathname)
     const body = await readFile(join(root, file))
