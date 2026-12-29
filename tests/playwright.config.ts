@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test'
 
 // SITE=https://sp1ker2.github.io checks what visitors see right now.
 const port = Number(process.env.PORT ?? 8130)
@@ -12,6 +12,12 @@ export default defineConfig({
   fullyParallel: true,
   retries: process.env.CI ? 2 : 0, // the projects come through a real network
   forbidOnly: !!process.env.CI,
-  use: { baseURL: site ?? `http://127.0.0.1:${port}`, viewport: { width: 1280, height: 800 }, channel: process.env.CHANNEL, trace: 'retain-on-failure' },
+  use: { baseURL: site ?? `http://127.0.0.1:${port}`, viewport: { width: 1280, height: 800 }, trace: 'retain-on-failure' },
+  projects: [
+    { name: 'chrome', use: { channel: process.env.CHANNEL } },
+    { name: 'firefox', use: { browserName: 'firefox' } },
+    { name: 'safari', use: { browserName: 'webkit' } },
+    { name: 'iphone', use: { ...devices['iPhone 15'] }, testMatch: 'projects.spec.ts' },
+  ],
   webServer: site ? undefined : { command: 'node serve.mjs', url: `http://127.0.0.1:${port}/`, env: { PORT: `${port}` } },
 })
