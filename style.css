@@ -60,6 +60,7 @@ footer a { padding: 10px 0; display: inline-block; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* Colours of the projects. */
+.doroga { --bg: #0052b4; --ink: #ffffff; }
 .okno { --bg: #ffd84d; --ink: #1d1a4b; }
 .kvartal { --bg: #12202b; --ink: #f1f6f8; }
 .doska { --bg: #dcebf7; --ink: #14283a; }
