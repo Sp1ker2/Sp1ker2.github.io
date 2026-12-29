@@ -4,12 +4,12 @@ test('an address opens a project; back, Escape and the button lead home', async 
   await page.goto('/#/doska')
   const viewer = page.locator('#viewer')
   await expect(viewer).toBeVisible()
-  await expect(page.locator('iframe')).toHaveAttribute('title', 'Доска')
-  await page.locator('#viewer nav').getByText('Окно').click()
-  await expect(page.locator('iframe')).toHaveAttribute('title', 'Окно')
+  await expect(page.locator('iframe')).toHaveAttribute('title', 'Дошка')
+  await page.locator('#viewer nav').getByText('Вікно').click()
+  await expect(page.locator('iframe')).toHaveAttribute('title', 'Вікно')
   await expect(page.locator('iframe')).toHaveCount(1) // the old site does not work behind
   await page.goBack()
-  await expect(page.locator('iframe')).toHaveAttribute('title', 'Доска')
+  await expect(page.locator('iframe')).toHaveAttribute('title', 'Дошка')
   await page.locator('#close').click()
   await expect(viewer).toBeHidden()
   await expect(page.locator('iframe')).toHaveCount(0)
@@ -24,7 +24,7 @@ test('an address opens a project; back, Escape and the button lead home', async 
 
 test('the theme is remembered', async ({ page }) => {
   await page.goto('/')
-  const button = page.getByRole('switch', { name: 'Тёмная тема' })
+  const button = page.getByRole('switch', { name: 'Темна тема' })
   await expect(button).not.toBeChecked()
   await button.click()
   await page.reload()
