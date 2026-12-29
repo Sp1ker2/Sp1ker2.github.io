@@ -10,11 +10,11 @@ const works: Record<string, (site: FrameLocator) => Promise<void>> = {
     await expect(site.getByRole('button', { name: 'Звёзды' })).toHaveAttribute('aria-pressed', 'true')
   },
   kvartal: async (site) => {
-    await expect(site.getByText('5 000 ₽')).toBeVisible()
+    await expect(site.getByText('5 000 ₴')).toBeVisible()
     await site.getByRole('combobox').first().selectOption({ index: 1 })
     await site.getByRole('button', { name: 'В корзину' }).first().click()
     await site.getByRole('button', { name: /Заказать/ }).click()
-    await expect(site.getByText('5 000 ₽')).toHaveCount(0) // paid
+    await expect(site.getByText('5 000 ₴')).toHaveCount(0) // paid
   },
   doska: async (site) => {
     await site.getByRole('button', { name: 'Новая доска' }).click()
