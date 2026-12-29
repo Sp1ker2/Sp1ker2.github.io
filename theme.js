@@ -1,0 +1,5 @@
+// Before the first paint, so a chosen theme does not flash.
+try {
+  const saved = localStorage.getItem('portfolio-theme')
+  if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
+} catch {}

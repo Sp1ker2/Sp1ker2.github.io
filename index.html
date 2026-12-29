@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
     <title>Sp1ker2: девять работающих систем</title>
     <meta name="description" content="Портфолио веб-разработчика: Go, Python, Vue, Angular. Девять проектов с открытым кодом, которые можно запустить и сломать.">
     <meta property="og:title" content="Sp1ker2: девять работающих систем">
@@ -12,13 +12,25 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
     <script src="page.js" defer></script>
   </head>
   <body>
     <header>
+      <button type="button" id="theme" role="switch" aria-checked="false" aria-label="Тёмная тема"><i></i></button>
       <h1>Девять систем, которые можно <button type="button" id="break" aria-label="сломать"><span>с</span><span>л</span><span>о</span><span>м</span><span>а</span><span>т</span><span>ь</span></button></h1>
-      <p>Я пишу на Go, Python, Vue и Angular. В каждом проекте есть своя трудная задача и способ проверить, что она решена. Нажмите на последнее слово.</p>
-      <ul><li><a href="#doroga" class="doroga">Дорога</a></li><li><a href="#okno" class="okno">Окно</a></li><li><a href="#kvartal" class="kvartal">Квартал</a></li><li><a href="#doska" class="doska">Доска</a></li><li><a href="#arena" class="arena">Арена</a></li><li><a href="#birzha" class="birzha">Биржа</a></li><li><a href="#smena" class="smena">Смена</a></li><li><a href="#polka" class="polka">Полка</a></li><li><a href="#pulse" class="pulse">Pulse</a></li></ul>
+      <p>Я пишу на Go, Python, Vue и Angular. Нажмите на любой проект: он откроется прямо здесь, а рядом будет гид, что в нём попробовать.</p>
+      <ul class="board">
+        <li class="doroga"><a href="/doroga/" data-open="doroga"><img src="img/doroga.jpg" alt="" width="1400" height="875"><b>Дорога</b><span>Карта на время тревоги</span></a></li>
+        <li class="okno"><a href="/okno/" data-open="okno"><img src="img/okno.jpg" alt="" width="1400" height="875"><b>Окно</b><span>Когда лучше выйти из дома</span></a></li>
+        <li class="kvartal"><a href="https://github.com/Sp1ker2/kvartal"><img src="img/kvartal.jpg" alt="" width="1400" height="875"><b>Квартал</b><span>Доставка по живому городу</span></a></li>
+        <li class="doska"><a href="/doska/" data-open="doska"><img src="img/doska.jpg" alt="" width="1400" height="875"><b>Доска</b><span>Рисовать вместе, даже без сети</span></a></li>
+        <li class="arena"><a href="https://github.com/Sp1ker2/arena"><img src="img/arena.jpg" alt="" width="1400" height="875"><b>Арена</b><span>Снежки на льду</span></a></li>
+        <li class="birzha"><a href="https://github.com/Sp1ker2/birzha"><img src="img/birzha.jpg" alt="" width="1400" height="875"><b>Биржа</b><span>Торги и роботы</span></a></li>
+        <li class="smena"><a href="https://github.com/Sp1ker2/smena"><img src="img/smena.jpg" alt="" width="1400" height="875"><b>Смена</b><span>График дежурств больницы</span></a></li>
+        <li class="polka"><a href="https://github.com/Sp1ker2/polka"><img src="img/polka.jpg" alt="" width="1400" height="875"><b>Полка</b><span>Книга по неточной фразе</span></a></li>
+        <li class="pulse"><a href="https://github.com/Sp1ker2/pulse"><img src="img/pulse.jpg" alt="" width="1400" height="875"><b>Pulse</b><span>Следит за сайтами</span></a></li>
+      </ul>
     </header>
     <main>
       <i id="doroga"></i>
@@ -28,7 +40,8 @@
           <p class="what">Карта Украины для воздушной тревоги: ведёт, когда GPS врёт, а интернета нет.</p>
           <p>47 городов, повороты голосом и ближайшие укрытия. Поддельный сигнал сайт замечает сам и дальше ведёт по скорости и шагам.</p>
           <p class="tech">Vue, TypeScript, Python, Canvas, Web Worker</p>
-          <p class="links"><a class="go" href="https://sp1ker2.github.io/doroga/">Открыть сайт</a><a href="https://github.com/Sp1ker2/doroga">Код и описание</a></p>
+          <p class="links"><a class="go" href="/doroga/" data-open="doroga">Открыть сайт</a><a href="https://github.com/Sp1ker2/doroga">Код и описание</a></p>
+          <details><summary>Гид: что попробовать</summary><ol data-guide="doroga"><li>Нажмите на город, например Чернигов. Его карта скачается один раз.</li><li>Нажмите «Куди їдемо?», наберите улицу и выберите её в списке.</li><li>Нажмите «Поїхали». Появятся стрелка, расстояние и название улицы.</li><li>Нажмите «Найближче укриття»: список укрытий по настоящей дороге, а не по прямой.</li><li>Отключите интернет и обновите страницу. Карта, поиск и маршрут останутся.</li></ol></details>
         </div>
         <img src="img/doroga.jpg" alt="Маршрут по Киеву: через 150 метров направо" width="1400" height="875">
       </article>
@@ -39,7 +52,8 @@
           <p class="what">Скажет, когда на этой неделе лучше бегать, запускать дрон или смотреть на звёзды.</p>
           <p>12 открытых источников сразу, и ни один не тормозит сайт. Любой можно выключить прямо на странице: ответ останется.</p>
           <p class="tech">Vue, TypeScript, Web Worker</p>
-          <p class="links"><a class="go" href="https://sp1ker2.github.io/okno/">Открыть сайт</a><a href="https://github.com/Sp1ker2/okno">Код и описание</a></p>
+          <p class="links"><a class="go" href="/okno/" data-open="okno">Открыть сайт</a><a href="https://github.com/Sp1ker2/okno">Код и описание</a></p>
+          <details><summary>Гид: что попробовать</summary><ol data-guide="okno"><li>Выберите занятие, например «Звёзды». За окном наступит лучший час для него.</li><li>Подвигайте ползунок недели: солнце, луна и погода меняются по-настоящему.</li><li>Наберите другой город.</li><li>Внизу выключите любой источник данных. Ответ останется.</li></ol></details>
         </div>
         <img src="img/okno.jpg" alt="Сайт за окном: лучшее время для пикника" width="1400" height="926" loading="lazy" decoding="async">
       </article>
@@ -51,6 +65,7 @@
           <p>Что бы ни сломалось, деньги сходятся до копейки, а заказ доезжает. В пульте есть кнопки, которые всё ломают.</p>
           <p class="tech">Go, Python, Vue, Angular, NATS, PostgreSQL</p>
           <p class="links"><a class="go" href="https://github.com/Sp1ker2/kvartal">Код и описание</a></p>
+          <details hidden><summary>Гид: что попробовать</summary><ol data-guide="kvartal"></ol></details>
         </div>
         <img src="img/kvartal.jpg" alt="Ночной город с курьерами" width="1400" height="836" loading="lazy" decoding="async">
       </article>
@@ -61,7 +76,8 @@
           <p class="what">Общая доска для рисования, которая работает и без интернета.</p>
           <p>Связь вернулась, и правки всех людей сошлись в одну картину. Любой момент доски можно открыть снова.</p>
           <p class="tech">Vue, Go, WebSocket, PostgreSQL</p>
-          <p class="links"><a class="go" href="https://github.com/Sp1ker2/doska">Код и описание</a></p>
+          <p class="links"><a class="go" href="/doska/" data-open="doska">Открыть сайт</a><a href="https://github.com/Sp1ker2/doska">Код и описание</a></p>
+          <details><summary>Гид: что попробовать</summary><ol data-guide="doska"><li>Нажмите «Новая доска». Откроется чистая доска.</li><li>Нажмите «Позвать гостей». Придут трое и нарисуют схему, записки и кота.</li><li>Нажмите «Поделиться», скопируйте ссылку и откройте её в новой вкладке. Это второй человек.</li><li>Во второй вкладке нажмите «Отключить связь», порисуйте и включите связь. Рисунки появятся в обеих.</li><li>Нажмите «История», передвиньте ползунок и верните доску на любой момент.</li></ol></details>
         </div>
         <img src="img/doska.jpg" alt="Гости рисуют на общей доске" width="1400" height="836" loading="lazy" decoding="async">
       </article>
@@ -73,6 +89,7 @@
           <p>Очки и попадания считает сервер, а на медленной связи этого не чувствуется. Панель «Плохая связь» показывает почему.</p>
           <p class="tech">Go, TypeScript, Canvas, WebSocket</p>
           <p class="links"><a class="go" href="https://github.com/Sp1ker2/arena">Код и описание</a></p>
+          <details hidden><summary>Гид: что попробовать</summary><ol data-guide="arena"></ol></details>
         </div>
         <img src="img/arena.jpg" alt="Матч на ледяной арене" width="1400" height="875" loading="lazy" decoding="async">
       </article>
@@ -84,6 +101,7 @@
           <p>Если биржа ответила «принято», сделка не пропадёт, даже если сервер убить в ту же секунду.</p>
           <p class="tech">Go, Angular, Canvas</p>
           <p class="links"><a class="go" href="https://github.com/Sp1ker2/birzha">Код и описание</a></p>
+          <details hidden><summary>Гид: что попробовать</summary><ol data-guide="birzha"></ol></details>
         </div>
         <img src="img/birzha.jpg" alt="График цены и стакан заявок" width="1400" height="875" loading="lazy" decoding="async">
       </article>
@@ -95,6 +113,7 @@
           <p>Рядом с результатом стоит доказательство, насколько лучше вообще возможно. Заболел сотрудник: замена найдётся сама.</p>
           <p class="tech">Python, Angular</p>
           <p class="links"><a class="go" href="https://github.com/Sp1ker2/smena">Код и описание</a></p>
+          <details hidden><summary>Гид: что попробовать</summary><ol data-guide="smena"></ol></details>
         </div>
         <img src="img/smena.jpg" alt="График дежурств отделения на месяц" width="1400" height="952" loading="lazy" decoding="async">
       </article>
@@ -106,6 +125,7 @@
           <p>Поисковик написан с нуля: 4,4 миллиона слов, опечатки, формы слов и даже чужая раскладка клавиатуры.</p>
           <p class="tech">Go, Vue</p>
           <p class="links"><a class="go" href="https://github.com/Sp1ker2/polka">Код и описание</a></p>
+          <details hidden><summary>Гид: что попробовать</summary><ol data-guide="polka"></ol></details>
         </div>
         <img src="img/polka.jpg" alt="Полка с русской классикой" width="1400" height="1439" loading="lazy" decoding="async">
       </article>
@@ -117,6 +137,7 @@
           <p>Сломайте сервис кнопкой на главной и смотрите, как система находит сбой, открывает инцидент и закрывает его.</p>
           <p class="tech">Go, Python, Vue, Angular, TimescaleDB</p>
           <p class="links"><a class="go" href="https://github.com/Sp1ker2/pulse">Код и описание</a></p>
+          <details hidden><summary>Гид: что попробовать</summary><ol data-guide="pulse"></ol></details>
         </div>
         <img src="img/pulse.jpg" alt="Pulse нашёл сбой: экран стал красным" width="1400" height="875" loading="lazy" decoding="async">
       </article>
@@ -130,6 +151,18 @@
         <div><dt>Честный раздел «Ограничения»</dt><dd>В описании сказано не только что сделано, но и чего там нет.</dd></div>
       </dl>
     </section>
+    <dialog id="viewer" aria-label="Проект">
+      <div class="bar">
+        <button type="button" id="close"><span aria-hidden="true">&larr;</span><b>Все проекты</b></button>
+        <nav aria-label="Проекты"></nav>
+        <button type="button" id="tips" aria-expanded="false" aria-controls="guide">Гид</button>
+        <a id="alone" target="_blank" rel="noopener">Во всё окно</a>
+      </div>
+      <div class="stage">
+        <div class="frame"><img alt=""><p role="status">Открываем сайт</p></div>
+        <aside id="guide" aria-label="Гид"><h2></h2><p>Что попробовать. Сделанное можно отмечать.</p><ol></ol><a class="code">Код и описание</a></aside>
+      </div>
+    </dialog>
     <footer><a href="https://github.com/Sp1ker2">github.com/Sp1ker2</a></footer>
   </body>
 </html>
