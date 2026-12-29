@@ -33,8 +33,8 @@ const works: Record<string, (site: FrameLocator) => Promise<void>> = {
     await expect(site.getByText(/Перевірено [\d\s]+ варіант/)).toBeVisible({ timeout: 60_000 })
   },
   polka: async (site) => {
-    await site.getByText('все счасливые семьи похожы').first().click()
-    await expect(site.getByText('Почему нашлось').first()).toBeVisible({ timeout: 40_000 })
+    await site.getByText('еней був парубак маторний').first().click()
+    await expect(site.getByText('Чому знайшлося').first()).toBeVisible({ timeout: 40_000 })
   },
   pulse: async (site) => {
     await site.getByRole('button', { name: /Покласти/ }).first().click()
