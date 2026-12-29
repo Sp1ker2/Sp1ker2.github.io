@@ -32,6 +32,20 @@ test('the theme is remembered', async ({ page }) => {
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
 })
 
+test('the bar stays in place: the hidden guide does not make the window longer', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 660 })
+  await page.goto('/#/doska')
+  await expect(page.locator('#viewer')).toBeVisible()
+  const moved = () => page.evaluate(() => {
+    for (const e of document.querySelectorAll('#viewer, .stage, .frame')) e.scrollTop = 500
+    return [...document.querySelectorAll('#viewer, .stage, .frame')].map((e) => e.scrollTop)
+  })
+  expect(await moved()).toEqual([0, 0, 0])
+  await page.locator('#tips').click()
+  expect(await moved()).toEqual([0, 0, 0])
+  await expect(page.locator('#close')).toBeInViewport({ ratio: 1 })
+})
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`nothing sticks out on any screen, ${colorScheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
