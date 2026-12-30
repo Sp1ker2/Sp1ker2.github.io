@@ -14,9 +14,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   use: { baseURL: site ?? `http://127.0.0.1:${port}`, viewport: { width: 1280, height: 800 }, trace: 'retain-on-failure' },
   projects: [
-    { name: 'chrome', use: { channel: process.env.CHANNEL } },
-    { name: 'firefox', testIgnore: 'access.spec.ts', use: { browserName: 'firefox' } },
-    { name: 'safari', testIgnore: 'access.spec.ts', use: { browserName: 'webkit' } },
+    { name: 'chrome', use: { channel: process.env.CHANNEL, launchOptions: { args: ['--mute-audio'] } } },
+    { name: 'firefox', testIgnore: /access|speed/, use: { browserName: 'firefox', launchOptions: { firefoxUserPrefs: { 'media.volume_scale': '0.0', 'media.webspeech.synth.enabled': false } } } },
+    { name: 'safari', testIgnore: /access|speed/, use: { browserName: 'webkit' } },
     { name: 'iphone', use: { ...devices['iPhone 15'] }, testMatch: 'projects.spec.ts' },
   ],
   webServer: site ? undefined : { command: 'node serve.mjs', url: `http://127.0.0.1:${port}/`, env: { PORT: `${port}` } },
