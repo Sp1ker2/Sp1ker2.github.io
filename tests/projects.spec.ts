@@ -20,7 +20,7 @@ test('every project of the page is checked here', async ({ page }) => {
 })
 
 // A guide that names a button which is no more is worse than no guide.
-for (const id of ['kvartal', 'doska', 'arena', 'birzha', 'smena', 'polka', 'pulse']) {
+for (const id of ['vidminok', 'kvartal', 'doska', 'arena', 'birzha', 'smena', 'polka', 'pulse']) {
   test(`the guide of ${id} is the same as in the project`, async ({ page, request }) => {
     const { steps } = await (await request.get(`https://raw.githubusercontent.com/Sp1ker2/${id}/main/docs/guide.json`)).json()
     await page.goto('/')

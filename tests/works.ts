@@ -8,6 +8,11 @@ export const works: Record<string, (site: Site) => Promise<void>> = {
   doroga: async (site) => {
     await expect(site.getByText('Чернігів', { exact: true })).toBeVisible()
   },
+  vidminok: async (site) => {
+    await expect(site.getByText('Шановний Олександре Петровичу')).toBeVisible() // the rules have come
+    await site.getByRole('button', { name: /^Орудний/ }).click()
+    await expect(site.getByText('Пишаюся')).toBeVisible()
+  },
   okno: async (site) => {
     await site.getByRole('button', { name: 'Зорі' }).click()
     await expect(site.getByRole('button', { name: 'Зорі' })).toHaveAttribute('aria-pressed', 'true')

@@ -7,7 +7,7 @@ import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const projects = /^\/(doroga|okno|kvartal|doska|arena|birzha|smena|polka|pulse)\//
+const projects = /^\/(doroga|vidminok|okno|kvartal|doska|arena|birzha|smena|polka|pulse)\//
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' }
 
 createServer(async (req, res) => {
